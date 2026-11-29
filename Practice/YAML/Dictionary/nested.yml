@@ -1,0 +1,6 @@
+server:
+  name: db1
+  port: 5432
+  owner:
+    team: platform
+    contact: ops
