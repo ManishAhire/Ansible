@@ -1,0 +1,15 @@
+# A top-level key servers holding the same two servers as your Python list from Lesson 2.1
+# (web1, port 22, enabled; db1, port 5432, not enabled).
+servers:
+  - name: web1
+  port: 22
+    enabled: true
+
+  - name: db1
+    port: 5432
+    enabled: false
+
+packages:
+  - nginxx
+  - git
+  - curl
