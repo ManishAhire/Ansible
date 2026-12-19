@@ -1,0 +1,36 @@
+---
+- name: 'Basic setup for ubuntu servers'
+  hosts: ubuntu
+  become: true
+  tasks:
+    - name: 'Ensure tree and htop package is install'
+      ansible.builtin.apt:
+        name:
+          - tree
+          - htop
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: 'Ensure user deploy exists'
+      ansible.builtin.user:
+        name: deploy
+        shell: /bin/bash
+        state: present
+
+    - name: Ensure /home/deploy/scripts directory exists
+      ansible.builtin.file:
+        path: /home/deploy/scripts
+        state: directory
+        owner: deploy
+        group: deploy
+        mode: '0750'
+
+    - name: Ensure README.txt file exists in scripts folder
+      ansible.builtin.copy:
+        content: |
+          Managed by Ansible
+        dest: /home/deploy/scripts/README.txt
+        owner: deploy
+        group: deploy
+        mode: '0640'
