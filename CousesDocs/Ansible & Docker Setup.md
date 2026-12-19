@@ -40,19 +40,19 @@ The MacBook acts as the Ansible Control Node. It runs Ansible, stores the invent
 
 We create two Ubuntu containers using Docker. These containers behave like independent Linux servers for our learning exercises.
 
-| Component | Configuration |
-| --- | --- |
-| Control Node | MacBook Pro (macOS) |
-| Automation Tool | Ansible Core |
-| Container Platform | Docker Desktop |
-| Managed Node 1 | Ubuntu — target1 |
-| Managed Node 2 | Ubuntu — target2 |
-| SSH User | ansible |
-| Target1 Host Port | 2222 |
-| Target2 Host Port | 2223 |
-| SSH Port Inside Containers | 22 |
-| Python | Python 3 |
-| Authentication | SSH Public/Private Key |
+| Component                  | Configuration          |
+| -------------------------- | ---------------------- |
+| Control Node               | MacBook Pro (macOS)    |
+| Automation Tool            | Ansible Core           |
+| Container Platform         | Docker Desktop         |
+| Managed Node 1             | Ubuntu — target1       |
+| Managed Node 2             | Ubuntu — target2       |
+| SSH User                   | ansible                |
+| Target1 Host Port          | 2222                   |
+| Target2 Host Port          | 2223                   |
+| SSH Port Inside Containers | 22                     |
+| Python                     | Python 3               |
+| Authentication             | SSH Public/Private Key |
 
 ## 2.2 Architecture diagram
 
@@ -149,13 +149,13 @@ For our lab, Docker allows us to run two Ubuntu Linux environments without insta
 ## 4.2 Install Docker Desktop
 
 1. Visit the official Docker website:
-    
-    [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
-    
+
+   [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
+
 2. Download Docker Desktop for Mac.
 3. Select the correct version for your Mac:
-    - Apple Silicon
-    - Intel Chip
+   - Apple Silicon
+   - Intel Chip
 4. Install Docker Desktop.
 5. Start Docker Desktop.
 
@@ -187,19 +187,19 @@ If Docker is working, these commands should return Docker information without co
 
 ## 4.4 Understand important Docker commands
 
-| Command | Purpose |
-| --- | --- |
-| `docker --version` | Displays Docker version |
-| `docker info` | Displays Docker engine information |
-| `docker images` | Lists downloaded images |
-| `docker ps` | Lists running containers |
-| `docker ps -a` | Lists all containers |
-| `docker pull ubuntu:latest` | Downloads Ubuntu image |
-| `docker logs target1` | Displays container logs |
-| `docker exec -it target1 bash` | Opens a shell inside Target1 |
-| `docker stop target1` | Stops Target1 |
-| `docker start target1` | Starts Target1 |
-| `docker rm target1` | Removes Target1 |
+| Command                        | Purpose                            |
+| ------------------------------ | ---------------------------------- |
+| `docker --version`             | Displays Docker version            |
+| `docker info`                  | Displays Docker engine information |
+| `docker images`                | Lists downloaded images            |
+| `docker ps`                    | Lists running containers           |
+| `docker ps -a`                 | Lists all containers               |
+| `docker pull ubuntu:latest`    | Downloads Ubuntu image             |
+| `docker logs target1`          | Displays container logs            |
+| `docker exec -it target1 bash` | Opens a shell inside Target1       |
+| `docker stop target1`          | Stops Target1                      |
+| `docker start target1`         | Starts Target1                     |
+| `docker rm target1`            | Removes Target1                    |
 
 # 5. Install Python and Ansible on macOS
 
@@ -369,15 +369,15 @@ docker run -d \
 
 Explanation:
 
-| Parameter | Meaning |
-| --- | --- |
-| `docker run` | Creates and starts a container |
-| `-d` | Runs the container in detached mode |
-| `--name target1` | Assigns the container name |
-| `-p` | Publishes a container port to the host |
+| Parameter           | Meaning                                 |
+| ------------------- | --------------------------------------- |
+| `docker run`        | Creates and starts a container          |
+| `-d`                | Runs the container in detached mode     |
+| `--name target1`    | Assigns the container name              |
+| `-p`                | Publishes a container port to the host  |
 | `127.0.0.1:2222:22` | Maps Mac port 2222 to container port 22 |
-| `ubuntu:latest` | Uses the Ubuntu image |
-| `sleep infinity` | Keeps the container running |
+| `ubuntu:latest`     | Uses the Ubuntu image                   |
+| `sleep infinity`    | Keeps the container running             |
 
 ## 7.2 Create Target2
 
@@ -463,11 +463,11 @@ apt install -y openssh-server python3 sudo
 
 Explanation:
 
-| Package | Purpose |
-| --- | --- |
-| `openssh-server` | Allows incoming SSH connections |
-| `python3` | Required by Ansible modules |
-| `sudo` | Allows users to execute administrative commands |
+| Package          | Purpose                                         |
+| ---------------- | ----------------------------------------------- |
+| `openssh-server` | Allows incoming SSH connections                 |
+| `python3`        | Required by Ansible modules                     |
+| `sudo`           | Allows users to execute administrative commands |
 
 ## 8.4 Start SSH
 
@@ -553,12 +553,12 @@ useradd -m -s /bin/bash ansible
 
 Explanation:
 
-| Parameter | Purpose |
-| --- | --- |
-| `useradd` | Creates a Linux user |
-| `-m` | Creates the home directory |
+| Parameter      | Purpose                      |
+| -------------- | ---------------------------- |
+| `useradd`      | Creates a Linux user         |
+| `-m`           | Creates the home directory   |
 | `-s /bin/bash` | Sets Bash as the login shell |
-| `ansible` | Username |
+| `ansible`      | Username                     |
 
 The home directory is:
 
@@ -687,10 +687,10 @@ docker exec target1 bash -c 'chown -R ansible:ansible /home/ansible/.ssh && chmo
 
 Explanation:
 
-| Permission | Meaning |
-| --- | --- |
-| `700` | Only the owner can access the `.ssh` directory |
-| `600` | Only the owner can read and modify `authorized_keys` |
+| Permission | Meaning                                              |
+| ---------- | ---------------------------------------------------- |
+| `700`      | Only the owner can access the `.ssh` directory       |
+| `600`      | Only the owner can read and modify `authorized_keys` |
 
 Verify:
 
@@ -715,13 +715,13 @@ ssh -i ~/.ssh/ansible_lab_ed25519 -p 2222 ansible@127.0.0.1
 
 Explanation:
 
-| Parameter | Purpose |
-| --- | --- |
-| `ssh` | Starts an SSH connection |
-| `-i` | Specifies the private key |
-| `-p 2222` | Specifies the host SSH port |
-| `ansible` | Remote username |
-| `127.0.0.1` | Mac localhost |
+| Parameter   | Purpose                     |
+| ----------- | --------------------------- |
+| `ssh`       | Starts an SSH connection    |
+| `-i`        | Specifies the private key   |
+| `-p 2222`   | Specifies the host SSH port |
+| `ansible`   | Remote username             |
+| `127.0.0.1` | Mac localhost               |
 
 On the first connection, SSH may ask:
 
@@ -1030,7 +1030,7 @@ Replace `<mac-username>` with the actual macOS username.
 For our environment, the path was:
 
 ```
-ansible_ssh_private_key_file=/Users/manishahire/.ssh/ansible_lab_ed25519
+ansible_ssh_private_key_file=~/.ssh/ansible_lab_ed25519
 ```
 
 ## 16.5 Understand the inventory
@@ -1069,13 +1069,13 @@ Ansible connects to localhost using port 2223.
 
 These variables apply to every host in the `ubuntu` group.
 
-| Variable | Purpose |
-| --- | --- |
-| `ansible_user` | Linux user used for SSH |
-| `ansible_ssh_private_key_file` | Location of the private SSH key |
-| `ansible_python_interpreter` | Python executable on managed nodes |
-| `ansible_become` | Enables privilege escalation |
-| `ansible_become_method` | Uses sudo for privilege escalation |
+| Variable                       | Purpose                            |
+| ------------------------------ | ---------------------------------- |
+| `ansible_user`                 | Linux user used for SSH            |
+| `ansible_ssh_private_key_file` | Location of the private SSH key    |
+| `ansible_python_interpreter`   | Python executable on managed nodes |
+| `ansible_become`               | Enables privilege escalation       |
+| `ansible_become_method`        | Uses sudo for privilege escalation |
 
 The benefit of group variables is that we do not need to repeat the same configuration for every host.
 
@@ -1127,13 +1127,13 @@ target2 | SUCCESS => {
 
 ## 18.1 Understand the command
 
-| Parameter | Meaning |
-| --- | --- |
-| `ansible` | Runs the Ansible ad-hoc command interface |
-| `all` | Targets all hosts in inventory |
-| `-i` | Specifies the inventory file |
-| `-m` | Specifies the module |
-| `ansible.builtin.ping` | Executes Ansible's ping module |
+| Parameter              | Meaning                                   |
+| ---------------------- | ----------------------------------------- |
+| `ansible`              | Runs the Ansible ad-hoc command interface |
+| `all`                  | Targets all hosts in inventory            |
+| `-i`                   | Specifies the inventory file              |
+| `-m`                   | Specifies the module                      |
+| `ansible.builtin.ping` | Executes Ansible's ping module            |
 
 ## 18.2 What does ping pong mean?
 
@@ -1174,15 +1174,15 @@ root
 
 ## 19.1 Understand the command
 
-| Parameter | Purpose |
-| --- | --- |
-| `all` | Targets all managed nodes |
-| `-i` | Specifies the inventory |
-| `-b` | Enables privilege escalation |
-| `-m` | Specifies the module |
+| Parameter                 | Purpose                               |
+| ------------------------- | ------------------------------------- |
+| `all`                     | Targets all managed nodes             |
+| `-i`                      | Specifies the inventory               |
+| `-b`                      | Enables privilege escalation          |
+| `-m`                      | Specifies the module                  |
 | `ansible.builtin.command` | Executes a command on the remote node |
-| `-a` | Supplies module arguments |
-| `whoami` | Displays the current Linux user |
+| `-a`                      | Supplies module arguments             |
+| `whoami`                  | Displays the current Linux user       |
 
 Why does the output show `root`?
 
@@ -1276,22 +1276,22 @@ An ad-hoc command is useful for a quick, one-time task without creating a playbo
 
 Let's summarize the concepts introduced in this lab.
 
-| Concept | Explanation |
-| --- | --- |
-| Control Node | Machine where Ansible is installed and executed |
-| Managed Node | Remote machine controlled by Ansible |
-| Inventory | List of managed nodes |
-| Host Group | Logical grouping of managed nodes |
-| SSH | Protocol used for remote connections |
-| SSH Public Key | Key copied to managed nodes |
-| SSH Private Key | Secret key retained on the control node |
-| SSH Daemon | Service accepting incoming SSH connections |
-| Python Interpreter | Python executable used by remote modules |
-| Module | Reusable unit of Ansible functionality |
-| Ad-hoc Command | One-time Ansible instruction |
-| Playbook | YAML file containing one or more automation tasks |
-| Become | Ansible privilege escalation mechanism |
-| Sudo | Linux command used to execute commands with elevated privileges |
+| Concept            | Explanation                                                     |
+| ------------------ | --------------------------------------------------------------- |
+| Control Node       | Machine where Ansible is installed and executed                 |
+| Managed Node       | Remote machine controlled by Ansible                            |
+| Inventory          | List of managed nodes                                           |
+| Host Group         | Logical grouping of managed nodes                               |
+| SSH                | Protocol used for remote connections                            |
+| SSH Public Key     | Key copied to managed nodes                                     |
+| SSH Private Key    | Secret key retained on the control node                         |
+| SSH Daemon         | Service accepting incoming SSH connections                      |
+| Python Interpreter | Python executable used by remote modules                        |
+| Module             | Reusable unit of Ansible functionality                          |
+| Ad-hoc Command     | One-time Ansible instruction                                    |
+| Playbook           | YAML file containing one or more automation tasks               |
+| Become             | Ansible privilege escalation mechanism                          |
+| Sudo               | Linux command used to execute commands with elevated privileges |
 
 # 22. Troubleshooting Common Problems
 
@@ -1643,21 +1643,21 @@ No. The Ansible ping module checks whether Ansible can establish its connection,
 
 Now that the infrastructure is ready, the next learning stages are:
 
-| Priority | Topic | What to learn |
-| --- | --- | --- |
-| 1 | Linux fundamentals | Filesystem, users, permissions, processes, services |
-| 2 | Ansible ad-hoc commands | Execute one-time commands on multiple servers |
-| 3 | Ansible modules | command, shell, copy, file, apt, service |
-| 4 | YAML fundamentals | Syntax, lists, dictionaries, indentation |
-| 5 | Ansible Playbooks | Automate repeatable tasks |
-| 6 | Variables and facts | Dynamic and reusable configuration |
-| 7 | Conditions and loops | Build flexible automation |
-| 8 | Handlers and templates | Event-driven automation and configuration files |
-| 9 | Roles | Organize reusable automation |
-| 10 | Ansible Vault | Protect passwords and secrets |
-| 11 | Docker | Images, containers, networks, volumes |
-| 12 | AWX | Web-based Ansible automation |
-| 13 | Ansible Automation Platform | Enterprise automation architecture |
+| Priority | Topic                       | What to learn                                       |
+| -------- | --------------------------- | --------------------------------------------------- |
+| 1        | Linux fundamentals          | Filesystem, users, permissions, processes, services |
+| 2        | Ansible ad-hoc commands     | Execute one-time commands on multiple servers       |
+| 3        | Ansible modules             | command, shell, copy, file, apt, service            |
+| 4        | YAML fundamentals           | Syntax, lists, dictionaries, indentation            |
+| 5        | Ansible Playbooks           | Automate repeatable tasks                           |
+| 6        | Variables and facts         | Dynamic and reusable configuration                  |
+| 7        | Conditions and loops        | Build flexible automation                           |
+| 8        | Handlers and templates      | Event-driven automation and configuration files     |
+| 9        | Roles                       | Organize reusable automation                        |
+| 10       | Ansible Vault               | Protect passwords and secrets                       |
+| 11       | Docker                      | Images, containers, networks, volumes               |
+| 12       | AWX                         | Web-based Ansible automation                        |
+| 13       | Ansible Automation Platform | Enterprise automation architecture                  |
 
 ---
 
