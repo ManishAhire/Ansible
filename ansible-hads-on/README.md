@@ -58,7 +58,7 @@ Always run commands **from inside the lesson folder**. Ansible reads the `ansibl
 | 02 | [Ad-hoc commands](02-adhoc-commands/) | Modules, `ok` vs `changed`, idempotency, `command` vs `shell`, become | ✅ Done |
 | 03 | [Packages and users](03-packages-and-users/) | `apt`, `user`, privilege escalation | ✅ Done |
 | 04 | [First playbook](04-first-playbook/) | Plays, tasks, `ansible-playbook`, PLAY RECAP | ✅ Done |
-| 05 | [Variables and facts](05-variables-and-facts/) | `vars`, Jinja2 `{{ }}`, extra vars, facts, `debug` | 🚧 In progress |
+| 05 | [Variables and facts](05-variables-and-facts/) | `vars`, Jinja2 `{{ }}`, extra vars, facts, `debug` | ✅ Done |
 
 ### Coming next
 Conditionals and loops · Handlers and templates · Ansible Vault · Roles and collections · Mini project · AWX

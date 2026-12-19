@@ -1,40 +1,44 @@
 ---
-# STARTING POINT: a copy of lesson 04.
-# Exercise: refactor this playbook to use variables and facts (see README.md).
-
 - name: Basic setup for Ubuntu servers
   hosts: ubuntu
   become: true
-
+  gather_facts: true
+  vars:
+    app_user: deploy
+    packages:
+      - tree
+      - htop
+    scripts_dir: '/home/{{ app_user }}/scripts'
   tasks:
+    - name: Print the facts
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} runs {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} with {{ ansible_facts['memtotal_mb'] }} MB RAM, IP {{ ansible_facts['default_ipv4']['address'] | default('none') }}"
     - name: Ensure tree and htop are installed
       ansible.builtin.apt:
-        name:
-          - tree
-          - htop
+        name: '{{ packages }}'
         state: present
         update_cache: true
         cache_valid_time: 3600
 
-    - name: Ensure user deploy exists
+    - name: Ensure user {{ app_user }} exists
       ansible.builtin.user:
-        name: deploy
+        name: '{{ app_user }}'
         shell: /bin/bash
         state: present
 
-    - name: Ensure /home/deploy/scripts directory exists
+    - name: Ensure {{ scripts_dir }} directory exists
       ansible.builtin.file:
-        path: /home/deploy/scripts
+        path: '{{ scripts_dir }}'
         state: directory
-        owner: deploy
-        group: deploy
-        mode: "0750"
+        owner: '{{ app_user }}'
+        group: '{{ app_user }}'
+        mode: '0750'
 
     - name: Ensure README.txt exists in scripts folder
       ansible.builtin.copy:
         content: |
           Managed by Ansible
-        dest: /home/deploy/scripts/README.txt
-        owner: deploy
-        group: deploy
-        mode: "0640"
+        dest: '{{ scripts_dir }}/README.txt'
+        owner: '{{ app_user }}'
+        group: '{{ app_user }}'
+        mode: '0640'
