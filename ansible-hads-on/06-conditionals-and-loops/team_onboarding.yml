@@ -1,0 +1,58 @@
+---
+- name: Team Onboarding
+  hosts: ubuntu
+  become: true
+  vars:
+    team_users:
+      - name: alice
+        shell: /bin/bash
+        admin: true
+      - name: bob
+        shell: /bin/sh
+        admin: false
+      - name: carol
+        shell: /bin/bash
+        admin: false
+    extra_packages:
+      - curl
+      - jq
+    install_extras: true
+
+  tasks:
+    - name: Ensure user is exists
+      ansible.builtin.user:
+        name: '{{ item.name }}'
+        shell: '{{ item.shell }}'
+        state: present
+      loop: '{{ team_users }}'
+      loop_control:
+        label: '{{ item.name }}'
+
+    - name: Ensure only admin added to sudo group
+      ansible.builtin.user:
+        user: '{{ item.name }}'
+        groups: sudo
+        append: true
+      when: item.admin == true
+      loop: '{{ team_users }}'
+
+    - name: Ensure packages are installed
+      ansible.builtin.apt:
+        name: '{{ extra_packages }}'
+        state: present
+      when: install_extras == true
+
+    - name: Print target1
+      ansible.builtin.debug:
+        msg: 'I am the first server'
+      when: inventory_hostname == "target1"
+
+    - name: Check whether README.txt file exists
+      ansible.builtin.stat:
+        path: /home/deploy/scripts/README.txt
+      register: readme
+
+    - name: Report the README.txt file status
+      ansible.builtin.debug:
+        msg: 'README.txt is present'
+      when: readme.stat.exists == true

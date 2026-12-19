@@ -1,0 +1,23 @@
+---
+- name: Clean up user
+  hosts: ubuntu
+  become: true
+  vars:
+    team_users:
+      - name: alice
+        shell: /bin/bash
+        admin: true
+      - name: bob
+        shell: /bin/sh
+        admin: false
+      - name: carol
+        shell: /bin/bash
+        admin: false
+
+  tasks:
+    - name: Remove users
+      ansible.builtin.user:
+        name: '{{ item.name }}'
+        state: absent
+        remove: true
+      loop: '{{ team_users }}'
