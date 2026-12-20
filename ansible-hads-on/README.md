@@ -60,10 +60,11 @@ Always run commands **from inside the lesson folder**. Ansible reads the `ansibl
 | 04 | [First playbook](04-first-playbook/) | Plays, tasks, `ansible-playbook`, PLAY RECAP | ✅ Done |
 | 05 | [Variables and facts](05-variables-and-facts/) | `vars`, Jinja2 `{{ }}`, extra vars, facts, `debug` | ✅ Done |
 | 06 | [Conditionals and loops](06-conditionals-and-loops/) | `when`, `register`, `stat`, `loop`, `loop_control` | ✅ Done |
-| 07 | [Templates](07-templates/) | `template`, Jinja2 `if`/`for`/filters, `vars_files`, `--check --diff` | 🚧 In progress |
+| 07 | [Templates](07-templates/) | `template`, Jinja2 `if`/`for`/filters, `vars_files`, `--check --diff` | ✅ Done |
+| 08 | [Handlers](08-handlers/) | `notify`, `handlers`, validate + reload, `changed_when` | 🚧 In progress |
 
 ### Coming next
-Handlers · Ansible Vault · Roles and collections · Mini project · AWX
+Ansible Vault · Roles and collections · Mini project · AWX
 
 ---
 
@@ -81,7 +82,8 @@ ansible-hands-on/
 ├── 04-first-playbook/
 ├── 05-variables-and-facts/
 ├── 06-conditionals-and-loops/
-└── 07-templates/
+├── 07-templates/
+└── 08-handlers/
 ```
 
 ## Security notes

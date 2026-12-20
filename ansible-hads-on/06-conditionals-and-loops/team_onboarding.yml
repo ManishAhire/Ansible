@@ -3,20 +3,12 @@
   hosts: ubuntu
   become: true
   vars:
-    team_users:
-      - name: alice
-        shell: /bin/bash
-        admin: true
-      - name: bob
-        shell: /bin/sh
-        admin: false
-      - name: carol
-        shell: /bin/bash
-        admin: false
     extra_packages:
       - curl
       - jq
     install_extras: true
+  vars_files:
+    - vars/team.yml
 
   tasks:
     - name: Ensure user is exists

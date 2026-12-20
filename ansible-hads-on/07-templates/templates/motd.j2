@@ -1,0 +1,13 @@
+# {{ ansible_managed }}
+Welcome to {{ inventory_hostname }} (container {{ ansible_facts['hostname'] }})
+OS: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} | RAM: {{ ansible_facts['memtotal_mb'] }} MB | CPUs: {{ ansible_facts['processor_vcpus'] }}
+Environment: {{ env_name | upper }}
+
+Team ({{ team_users | length }} people):
+{% for user in team_users %}
+  - {{ user.name }}{{ ' (admin)' if user.admin else '' }}
+{% endfor %}
+
+{% if maintenance_mode %}
+*** MAINTENANCE IN PROGRESS ***
+{% endif %}
