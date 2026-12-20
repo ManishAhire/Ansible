@@ -26,21 +26,36 @@
         state: present
       loop: '{{ team_users }}'
       loop_control:
-        label: '{{ item.name }}'
+        label: '{{ item }}'
 
     - name: Ensure only admin added to sudo group
       ansible.builtin.user:
-        user: '{{ item.name }}'
+        name: '{{ item.name }}'
         groups: sudo
         append: true
-      when: item.admin == true
+      when: item.admin
       loop: '{{ team_users }}'
+      loop_control:
+        label: '{{ item }}'
+
+    - name: Ensure projects directory exists for each team user
+      ansible.builtin.file:
+        path: /home/{{ item.name }}/projects
+        state: directory
+        owner: '{{ item.name }}'
+        group: '{{ item.name }}'
+        mode: '0750'
+      loop: '{{ team_users }}'
+      loop_control:
+        label: '{{ item.name }}'
 
     - name: Ensure packages are installed
       ansible.builtin.apt:
         name: '{{ extra_packages }}'
         state: present
-      when: install_extras == true
+      when:
+        - install_extras | bool
+        - ansible_facts['os_family'] == "Debian"
 
     - name: Print target1
       ansible.builtin.debug:
@@ -55,4 +70,4 @@
     - name: Report the README.txt file status
       ansible.builtin.debug:
         msg: 'README.txt is present'
-      when: readme.stat.exists == true
+      when: readme.stat.exists
